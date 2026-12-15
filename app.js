@@ -2,6 +2,7 @@
 import { demarrer, modeDemo } from './donnees.js';
 import { THEMES, QUESTIONS, PAR_ID } from './questions.js';
 import { FICHES } from './fiches.js';
+import { DETAILS, LIENS } from './details.js';
 
 const $ = (id) => document.getElementById(id);
 const echapper = (t) => String(t ?? '').replace(/[&<>"']/g, (c) =>
@@ -286,6 +287,15 @@ $('quiz-corps').addEventListener('click', (e) => {
   if (e.target.closest('#btn-signaler')) ouvrirSignalement();
 });
 
+// Explication détaillée et lien éventuel vers un article.
+function blocDetail(id) {
+  const [texte, cle] = DETAILS[id] || [];
+  if (!texte) return '';
+  const lien = cle && LIENS[cle];
+  return `<p>${echapper(texte)}</p>` + (lien
+    ? `<p class="lien-article"><a href="${echapper(lien[1])}" target="_blank" rel="noopener">${echapper(lien[0])}</a></p>` : '');
+}
+
 function repondre(k) {
   const q = PAR_ID[session.ids[session.i]];
   const juste = k === 0;
@@ -312,9 +322,12 @@ function repondre(k) {
   const suite = juste
     ? (b >= MAITRISE ? 'Question maîtrisée.' : `Elle reviendra dans ${INTERVALLES[b - 1]} jour${INTERVALLES[b - 1] > 1 ? 's' : ''}.`)
     : 'Elle reviendra demain.';
+  const plus = blocDetail(q.id);
   c.innerHTML = `
     <p class="verdict">${juste ? 'Bonne réponse' : 'Pas tout à fait'}</p>
-    <p>${echapper(q.explication)}</p>
+    ${juste ? '' : `<p class="bonne-rep">La bonne réponse : <b>${echapper(q.reponses[0])}</b></p>`}
+    ${juste || !plus ? `<p>${echapper(q.explication)}</p>` : ''}
+    ${!plus ? '' : juste ? `<details class="pourquoi"><summary>Pourquoi ?</summary>${plus}</details>` : `<div class="detail">${plus}</div>`}
     <p class="discret">${suite}</p>
     <button id="btn-signaler" class="btn-texte btn-petit" type="button">Signaler une erreur dans cette question</button>`;
   rendreAvancement();
@@ -342,7 +355,7 @@ function finSession() {
       <p class="score">${ok}<small> / ${n}</small></p>
       <p>${message}</p>
       ${ratees.length ? `<h3>À retenir</h3><ul class="ratees">${ratees.map((q) =>
-        `<li><b>${echapper(q.question)}</b><br>${echapper(q.reponses[0])}</li>`).join('')}</ul>` : ''}
+        `<li><b>${echapper(q.question)}</b><br>${echapper(q.reponses[0])}<span class="discret">${echapper(q.explication)}</span></li>`).join('')}</ul>` : ''}
     </div>`;
 }
 
