@@ -3,46 +3,72 @@
 
 export const FICHES = {
   norme: `
-<p class="avert">Valeurs de la NF C 15-100 de 2015. La version 2024 en modifie quelques-unes (nombre de points par circuit, de prises par pièce) : en cas de doute, ton manuel fait foi.</p>
-<h3>Circuits courants</h3>
+<p class="avert">D'après la NF C 15-100 en vigueur (infographie Legrand). Elle concerne les installations neuves ou entièrement rénovées.</p>
+<h3>Circuits</h3>
 <table>
 <tr><th>Circuit</th><th>Section</th><th>Disj.</th><th>Limite</th></tr>
 <tr><td>Éclairage</td><td>1,5 mm²</td><td>16 A</td><td>8 points</td></tr>
-<tr><td>Prises 16 A</td><td>1,5 mm²</td><td>16 A</td><td>5 socles</td></tr>
-<tr><td>Prises 16 A</td><td>2,5 mm²</td><td>20 A</td><td>8 socles</td></tr>
-<tr><td>Lave-linge, lave-vaisselle, four, sèche-linge (1 circuit chacun)</td><td>2,5 mm²</td><td>20 A</td><td></td></tr>
-<tr><td>Chauffe-eau, avec contacteur jour/nuit</td><td>2,5 mm²</td><td>20 A</td><td></td></tr>
-<tr><td>Plaque ou cuisinière (mono)</td><td>6 mm²</td><td>32 A</td><td></td></tr>
-<tr><td>Volets roulants</td><td>1,5 mm²</td><td>16 A</td><td></td></tr>
+<tr><td>Prises</td><td>1,5 mm²</td><td>16 A</td><td>8 prises</td></tr>
+<tr><td>Prises</td><td>2,5 mm²</td><td>20 A</td><td>12 prises</td></tr>
+<tr><td>Prises de la cuisine (circuit dédié)</td><td>2,5 mm²</td><td>20 A</td><td>6 prises</td></tr>
+<tr><td>Lave-linge, lave-vaisselle, sèche-linge, four, congélateur (1 circuit chacun)</td><td>2,5 mm²</td><td>20 A</td><td></td></tr>
+<tr><td>Chauffage électrique</td><td>2,5 mm²</td><td>20 A</td><td>4 500 W</td></tr>
+<tr><td>Recharge voiture électrique</td><td>2,5 mm²</td><td>20 A</td><td>1 point</td></tr>
+<tr><td>Volets roulants (2 circuits conseillés)</td><td>1,5 mm²</td><td>16 A</td><td></td></tr>
+<tr><td>Plaques de cuisson</td><td>6 mm²</td><td>32 A</td><td></td></tr>
 </table>
+<ul>
+<li>1 disjoncteur par circuit, 1 circuit par disjoncteur. Coupe-circuit à fusible interdit.</li>
+<li>Au moins 2 circuits d'éclairage au-delà de 35 m² (1 pour un studio).</li>
+<li>Au moins 3 circuits spécialisés par logement.</li>
+<li>Points lumineux : plafonniers, appliques et prises commandées comptent chacun pour un.</li>
+</ul>
 <h3>Différentiels 30 mA</h3>
 <ul>
-<li>Tous les circuits sont protégés par un 30 mA.</li>
-<li>Jusqu'à 35 m² : 1 × 25 A. De 35 à 100 m² : 2 × 40 A. Plus de 100 m² : 3 × 40 A.</li>
-<li>Type A pour la plaque de cuisson et le lave-linge. Type AC pour le reste.</li>
+<li>Au moins 2 interrupteurs différentiels 30 mA par logement, dont au moins 1 de type A.</li>
 <li>8 circuits au maximum par interrupteur différentiel.</li>
-<li>Le disjoncteur de branchement (AGCP) est en 500 mA.</li>
+<li>Type AC : éclairage, prises, volets, chauffe-eau, chauffage (répartis sur les 2 différentiels).</li>
+<li>Type A : plaques de cuisson, lave-linge. Type A ou F : recharge de voiture.</li>
+<li>Calibre calculé selon les disjoncteurs en aval (souvent 40 A).</li>
+<li>Le disjoncteur d'abonné (AGCP) est en 500 mA.</li>
 </ul>
 <h3>Tableau et GTL</h3>
 <ul>
-<li>20 % de réserve dans le tableau.</li>
-<li>Organes de commande entre 1 m et 1,80 m du sol.</li>
-<li>GTL : tableau électrique + tableau de communication.</li>
+<li>20 % de réserve, pas de rangée vide.</li>
+<li>Manettes des disjoncteurs entre 0,90 m et 1,80 m (0,50 m minimum avec une porte).</li>
+<li>GTL : 60 cm × 25 cm, du sol au plafond. Elle contient le disjoncteur d'abonné, le tableau électrique et le coffret de communication.</li>
 </ul>
 <h3>Prises par pièce (minimum)</h3>
 <ul>
-<li>Séjour : 1 par 4 m², au moins 5.</li>
+<li>Séjour : 5 jusqu'à 28 m², 7 au-delà. Plus 2 près des prises RJ45.</li>
 <li>Chambre : 3.</li>
-<li>Cuisine : 6 dont 4 au-dessus du plan de travail.</li>
+<li>Cuisine de plus de 4 m² : 6 dont 4 au-dessus du plan de travail (3 si moins de 4 m²). Option : 1 pour la hotte à 1,80 m.</li>
+<li>Autres pièces de plus de 4 m² (hors WC) : 1.</li>
 <li>Axe d'une prise 16 A à 5 cm du sol minimum (12 cm pour une 32 A).</li>
+</ul>
+<h3>Éclairage</h3>
+<ul>
+<li>Interrupteurs entre 0,90 m et 1,30 m, au moins un près de chaque accès.</li>
+<li>Points de centre équipés d'une DCL, boîte accrochée à la structure (au moins 25 kg).</li>
+<li>Extérieur : 1 point d'éclairage au-dessus de chaque accès.</li>
 </ul>
 <h3>Salle de bain</h3>
 <ul>
-<li><b>Volume 0</b> : intérieur de la baignoire. TBTS 12 V, IPX7.</li>
-<li><b>Volume 1</b> : au-dessus, jusqu'à 2,25 m. TBTS 12 V, IPX4 ; chauffe-eau sous conditions.</li>
-<li><b>Volume 2</b> : 0,60 m autour du volume 1. Classe II, IPX3 minimum ; prise rasoir à transformateur.</li>
-<li>Hors volume : prises 16 A protégées par 30 mA.</li>
-<li>Liaison équipotentielle : 2,5 mm² sous conduit, ou 4 mm².</li>
+<li><b>Volume 0</b> : intérieur de la baignoire ou du receveur. IPX7, TBTS 12 V seulement.</li>
+<li><b>Volume 1</b> : au-dessus, jusqu'à 2,25 m (douche à l'italienne : 1,20 m autour du pommeau). IPX5. TBTS 12 V ; chauffe-eau sous conditions.</li>
+<li><b>Volume 2</b> : 0,60 m autour du volume 1. IPX4. Éclairage et chauffage de classe II, prise rasoir à transformateur.</li>
+<li><b>Volume caché</b> (sous la baignoire) : rien, sauf du matériel IPX4 protégé par 30 mA.</li>
+<li>Hors volume : prises de courant, lave-linge.</li>
+<li>Liaison équipotentielle : canalisations et masses métalliques reliées à la terre.</li>
+</ul>
+<h3>Parafoudre</h3>
+<ul>
+<li>Obligatoire si le bâtiment a un paratonnerre.</li>
+<li>En zone AQ2 (forte foudre) : obligatoire si l'alimentation est aérienne, ou enterrée quand la sécurité des personnes en dépend.</li>
+</ul>
+<h3>Communication</h3>
+<ul>
+<li>Câblage en étoile depuis le coffret de communication, prises RJ45 cat. 6 blindées.</li>
 </ul>
 <h3>Terre et chutes de tension</h3>
 <ul>
