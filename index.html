@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CAP Élec</title>
+  <meta name="theme-color" content="#E3E5E0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CAP Élec">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="ecran-chargement" class="ecran-centre"><p class="discret">Chargement…</p></div>
+
+  <section id="ecran-connexion" class="ecran-centre" hidden>
+    <img src="icones/icone.svg" alt="" width="72" height="72">
+    <h1 class="logo">CAP Élec</h1>
+    <p>Connecte-toi avec ton compte Google pour retrouver ta progression sur ton téléphone et ton PC.</p>
+    <button id="btn-connexion" class="btn-principal" type="button">Se connecter avec Google</button>
+    <p id="erreur-connexion" class="erreur" role="alert"></p>
+  </section>
+
+  <div id="ecran-appli" hidden>
+    <p id="bandeau" class="bandeau" role="status" hidden></p>
+
+    <!-- Réviser -->
+    <main id="vue-reviser" class="vue">
+      <header class="entete">
+        <p class="surtitre" id="date-jour"></p>
+        <h1>Réviser</h1>
+      </header>
+
+      <section class="carte-quiz" id="carte-quiz"></section>
+
+      <dl class="chiffres" id="chiffres"></dl>
+
+      <section id="point-faible" class="point-faible" hidden></section>
+    </main>
+
+    <!-- Fiches -->
+    <main id="vue-fiches" class="vue" hidden>
+      <header class="entete">
+        <h1>Fiches</h1>
+        <p class="discret">L'essentiel de chaque thème, à relire en 2 minutes.</p>
+      </header>
+      <ul class="liste-fiches" id="liste-fiches"></ul>
+    </main>
+
+    <main id="vue-fiche" class="vue" hidden>
+      <button class="btn-retour" type="button" data-aller="fiches">Fiches</button>
+      <h1 id="titre-fiche"></h1>
+      <article id="contenu-fiche" class="fiche"></article>
+      <button id="btn-quiz-fiche" class="btn-principal btn-large" type="button">S'entraîner sur ce thème</button>
+    </main>
+
+    <!-- Tableau (progression) -->
+    <main id="vue-tableau" class="vue" hidden>
+      <header class="entete">
+        <h1>Ton tableau</h1>
+        <p class="discret" id="resume-tableau"></p>
+      </header>
+      <div class="coffret" id="coffret"></div>
+      <p class="legende">Un circuit s'enclenche quand tu maîtrises 80 % de ses questions. Une question est maîtrisée quand tu l'as réussie 3 fois de suite, à quelques jours d'écart.</p>
+      <ul class="detail-circuits" id="detail-circuits"></ul>
+
+      <section class="reglages">
+        <h2>Réglages</h2>
+        <label class="champ">
+          <span>Date de l'examen</span>
+          <input id="champ-examen" type="date">
+        </label>
+        <p id="compte" class="discret"></p>
+        <button id="btn-deconnexion" class="btn-texte" type="button">Se déconnecter</button>
+      </section>
+    </main>
+
+    <nav class="barre-nav" aria-label="Navigation">
+      <button type="button" data-aller="reviser" aria-current="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Réviser
+      </button>
+      <button type="button" data-aller="fiches">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Fiches
+      </button>
+      <button type="button" data-aller="tableau">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8v8M12 8v8M16 8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Tableau
+      </button>
+    </nav>
+  </div>
+
+  <!-- Quiz (plein écran) -->
+  <section id="ecran-quiz" hidden>
+    <header class="quiz-haut">
+      <button id="btn-quitter" class="btn-icone" type="button" aria-label="Quitter le quiz">✕</button>
+      <ol class="avancement" id="avancement" aria-label="Avancement"></ol>
+    </header>
+    <div class="quiz-corps" id="quiz-corps"></div>
+    <footer class="quiz-bas" id="quiz-bas" hidden>
+      <button id="btn-suivante" class="btn-principal btn-large" type="button">Suivante</button>
+    </footer>
+  </section>
+
+  <!-- Signaler une erreur -->
+  <dialog id="dlg-signaler">
+    <form id="form-signaler" method="dialog">
+      <h2>Signaler une erreur</h2>
+      <p class="discret" id="signaler-question"></p>
+      <textarea id="champ-signaler" rows="4" maxlength="500" placeholder="Ce qui te semble faux (et la bonne valeur si tu la connais)"></textarea>
+      <p id="erreur-signaler" class="erreur" role="alert"></p>
+      <div class="actions-dlg">
+        <button id="btn-annuler-signaler" class="btn-texte" type="button">Annuler</button>
+        <button id="btn-envoyer-signaler" class="btn-principal" type="button">Envoyer à Jarvis</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>

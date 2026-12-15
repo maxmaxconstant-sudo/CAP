@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Modèle des règles Firestore du projet Jarvis : bloc à AJOUTER pour l'appli CAP Élec.
+// ⚠️ Ce fichier est public sur GitHub : on n'y met PAS la vraie adresse.
+// Les vraies règles (avec l'adresse du propriétaire) se collent dans la console Firebase,
+// à côté des blocs Courses et Dépenses (voir le README du dépôt Depenses).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function proprio() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['ADRESSE_DU_PROPRIETAIRE@gmail.com'];
+    }
+
+    // ----- CAP Élec (propriétaire uniquement) -----
+    match /cap/{doc} { allow read, write: if proprio(); }
+  }
+}
