@@ -1,6 +1,6 @@
 // Service worker : permet d'ouvrir l'appli même sans réseau.
 // Les données, elles, sont gérées hors-ligne par Firebase.
-const VERSION = 'cap-v3';
+const VERSION = 'cap-v4';
 const COQUILLE = [
   './', 'index.html', 'style.css', 'app.js', 'donnees.js', 'questions.js', 'details.js', 'fiches.js', 'firebase-config.js',
   'manifest.webmanifest', 'icones/icone.svg', 'icones/icone-192.png',

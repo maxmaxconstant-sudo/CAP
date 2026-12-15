@@ -275,6 +275,7 @@ function questionSuivante(premiere = false) {
     <div class="reponses" role="group" aria-label="Réponses">
       ${session.ordre.map((k) => `<button type="button" class="reponse" data-rep="${k}">${echapper(q.reponses[k])}</button>`).join('')}
     </div>
+    <button type="button" class="nsp" data-rep="-1">Je ne sais pas</button>
     <div id="correction" class="correction" hidden></div>`;
   rendreAvancement();
   $('quiz-corps').scrollTop = 0;
@@ -310,6 +311,7 @@ function repondre(k) {
   const jour = prog.jours[auj] || { n: 0, ok: 0 };
   store.repondre(q.id, etatQ, auj, { n: jour.n + 1, ok: jour.ok + (juste ? 1 : 0) });
 
+  document.querySelector('.nsp').disabled = true;
   document.querySelectorAll('.reponse').forEach((el) => {
     const r = Number(el.dataset.rep);
     el.disabled = true;
@@ -324,7 +326,7 @@ function repondre(k) {
     : 'Elle reviendra demain.';
   const plus = blocDetail(q.id);
   c.innerHTML = `
-    <p class="verdict">${juste ? 'Bonne réponse' : 'Pas tout à fait'}</p>
+    <p class="verdict">${juste ? 'Bonne réponse' : k === -1 ? 'À apprendre' : 'Pas tout à fait'}</p>
     ${juste ? '' : `<p class="bonne-rep">La bonne réponse : <b>${echapper(q.reponses[0])}</b></p>`}
     ${juste || !plus ? `<p>${echapper(q.explication)}</p>` : ''}
     ${!plus ? '' : juste ? `<details class="pourquoi"><summary>Pourquoi ?</summary>${plus}</details>` : `<div class="detail">${plus}</div>`}

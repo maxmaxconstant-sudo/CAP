@@ -205,6 +205,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reponse:disabled { cursor: default; opacity: 0.55; }
 .reponse.bonne { opacity: 1; border-color: var(--vert); background: #EEF6EC; position: relative; padding-left: 1.4rem; }
 .reponse.bonne::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--terre); border-radius: 8px 0 0 8px; }
+.nsp {
+  display: block; width: 100%; margin-top: 0.9rem; min-height: 50px; border-radius: var(--rayon);
+  background: none; border: 2px dashed var(--trait); color: var(--encre-2); font-weight: 650;
+}
+.nsp:not(:disabled):active { border-color: var(--bleu); color: var(--bleu); }
+.nsp:disabled { display: none; }
 .reponse.fausse { opacity: 1; border-color: var(--rouge); background: #FBECEA; }
 .correction { margin-top: 1.2rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 4px solid var(--vert); }
 .correction.ko { border-left-color: var(--rouge); }
