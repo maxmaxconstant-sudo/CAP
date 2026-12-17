@@ -222,6 +222,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .detail { margin: 0.7rem 0; padding: 0.7rem 0.9rem; background: var(--module); border-radius: var(--rayon); }
 .detail p, .pourquoi p { margin: 0.3rem 0; line-height: 1.5; }
 .pourquoi { margin: 0.6rem 0; }
+.source-cours { margin: 0.6rem 0 0.2rem; padding-top: 0.5rem; border-top: 1px solid rgba(0, 0, 0, 0.12); }
+.source-cours ul { margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; }
+.source-cours li { margin: 0.15rem 0; line-height: 1.4; }
+.source-cours span { color: var(--encre-2); }
+.source-cours a { color: var(--bleu); font-weight: 650; display: inline-flex; align-items: center; min-height: 44px; }
 .pourquoi summary { cursor: pointer; color: var(--bleu); font-weight: 650; padding: 0.4rem 0; min-height: 44px; display: flex; align-items: center; }
 .pourquoi[open] { padding: 0 0.9rem 0.5rem; background: var(--module); border-radius: var(--rayon); }
 .lien-article a { color: var(--bleu); font-weight: 600; }

@@ -4,6 +4,8 @@
 // Un id ne doit jamais changer (la progression y est rattachée). Pour corriger une
 // question, on modifie son texte ; pour la retirer, on la supprime.
 
+import { QF, SOURCES } from './formation.js';
+
 export const THEMES = [
   { id: 'norme', nom: 'Norme NF C 15-100', court: 'Norme' },
   { id: 'schemas', nom: 'Schémas et appareillage', court: 'Schémas' },
@@ -12,6 +14,9 @@ export const THEMES = [
   { id: 'bases', nom: "Bases de l'électricité", court: 'Bases' },
   { id: 'moteurs', nom: 'Moteurs et automatismes', court: 'Moteurs' },
   { id: 'materiel', nom: 'Matériel et mise en œuvre', court: 'Matériel' },
+  { id: 'reseaux', nom: 'Réseaux, énergie et communication', court: 'Réseaux' },
+  { id: 'systemes', nom: 'Systèmes industriels et mécanique', court: 'Systèmes' },
+  { id: 'metier', nom: 'Chantier, normes et qualité', court: 'Chantier' },
 ];
 
 const Q = [
@@ -420,5 +425,10 @@ const Q = [
     "Toute connexion doit rester accessible, dans une boîte fermée par un couvercle."],
 ];
 
-export const QUESTIONS = Q.map(([id, theme, question, reponses, explication]) => ({ id, theme, question, reponses, explication }));
+// Questions tirées des 45 cours de la formation (formation.js) : elles ont en plus une
+// explication détaillée et la page du PDF à relire.
+export const QUESTIONS = [
+  ...Q.map(([id, theme, question, reponses, explication]) => ({ id, theme, question, reponses, explication, sources: SOURCES[id] || [] })),
+  ...QF.map(([id, theme, question, reponses, explication, detail, source]) => ({ id, theme, question, reponses, explication, detail, sources: [source] })),
+];
 export const PAR_ID = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));

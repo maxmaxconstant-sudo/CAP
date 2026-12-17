@@ -248,4 +248,67 @@ export const FICHES = {
 <ul>
 <li>Boucle à fond de fouille : cuivre nu 25 mm².</li>
 </ul>`,
+  reseaux: `
+<p class="avert">Résumé des cours n° 9, 10, 24, 29 et 31 de ta formation.</p>
+<h3>Du réseau au logement</h3>
+<ul>
+<li>Production → transport en très haute tension (RTE) → distribution en HTA 20 kV (Enedis) → poste HTA/BT → 400/230 V.</li>
+<li>L'électricité ne se stocke pas à grande échelle : production = consommation à chaque instant.</li>
+<li>Linky communique par CPL (courant porteur en ligne) sur le réseau.</li>
+<li>Tarif bleu : basse tension jusqu'à 36 kVA (options base, heures creuses, Tempo).</li>
+</ul>
+<h3>Réseau de communication (VDI)</h3>
+<ul>
+<li>RJ45 câblées en étoile depuis le coffret de communication de la GTL, sans dérivation.</li>
+<li>Minimum : T1 = 2 prises, T2 = 3, T3 et plus = 4 (dont 2 côte à côte dans le séjour).</li>
+<li>Câble RJ45 : 4 paires torsadées. Blindé près des câbles 230 V.</li>
+<li>FTTH : fibre jusqu'au logement.</li>
+</ul>
+<h3>Bâtiment communicant</h3>
+<ul>
+<li>KNX : bus en 29 V continu, pas d'automate central, programmation par ETS.</li>
+<li>Thermostat : sonde loin des fenêtres, des portes, des radiateurs et du soleil.</li>
+</ul>`,
+
+  systemes: `
+<p class="avert">Résumé des cours n° 16, 30, 36 et 40 de ta formation.</p>
+<h3>Les deux chaînes</h3>
+<ul>
+<li>Chaîne d'énergie : alimenter, distribuer (contacteur, variateur), convertir (moteur, vérin), transmettre (engrenages, poulies, réducteur).</li>
+<li>Chaîne d'information : acquérir (capteurs), traiter (automate, carte), communiquer.</li>
+<li>Automate (API) : autotest, lecture des entrées, programme, mise à jour des sorties.</li>
+</ul>
+<h3>Capteurs</h3>
+<ul>
+<li>Signal logique (0 ou 1), numérique (2<sup>N</sup> valeurs sur N bits), analogique (variation continue).</li>
+<li>Inductif : métal. Capacitif : aussi les autres matériaux. ILS : aimant. Photoélectrique : faisceau.</li>
+</ul>
+<h3>Mécanique</h3>
+<ul>
+<li>Couple C = F × d (N·m). Puissance P = C × ω, avec ω = tr/min × π / 30.</li>
+<li>Rendement = puissance utile ÷ puissance absorbée (toujours inférieur à 1).</li>
+<li>Tachymètre : vitesse. Dynamomètre : force. Couplemètre : couple.</li>
+</ul>`,
+
+  metier: `
+<p class="avert">Résumé des cours n° 11, 14, 15, 32, 33, 37, 39, 43 et 45 de ta formation.</p>
+<h3>Chantier</h3>
+<ul>
+<li>Maître d'ouvrage : le client qui commande et paie. DICT avant de travailler près des réseaux enterrés.</li>
+<li>PPSPS : plan de sécurité de chaque entreprise sur un chantier. Plan de prévention avec une entreprise extérieure (dès 400 h sur 12 mois ou travaux dangereux).</li>
+<li>Avant le Consuel : fiche d'autocontrôle. Tertiaire : vérification annuelle par un organisme accrédité.</li>
+</ul>
+<h3>Qualité</h3>
+<ul>
+<li>PDCA : planifier, faire, vérifier, agir.</li>
+<li>Ishikawa (5M) : méthode, milieu, matière, main-d'œuvre, matériel.</li>
+<li>5 pourquoi, QQOQCP, 5S (débarrasser, ranger, nettoyer, standardiser, maintenir).</li>
+<li>Développement durable : économique, social, écologique. ISO 9001 qualité, 14001 environnement, 50001 énergie.</li>
+</ul>
+<h3>Maintenance et client</h3>
+<ul>
+<li>Préventive (planifiée) contre corrective (après la panne). GMAO : logiciel de suivi de maintenance.</li>
+<li>Fin d'intervention : essais, fiche signée par le responsable, explication au client et fiche d'utilisation.</li>
+<li>Respecter le devis, être ponctuel, laisser le chantier propre, reformuler la demande du client.</li>
+</ul>`,
 };

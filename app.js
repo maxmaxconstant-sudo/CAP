@@ -3,6 +3,7 @@ import { demarrer, modeDemo } from './donnees.js';
 import { THEMES, QUESTIONS, PAR_ID } from './questions.js';
 import { FICHES } from './fiches.js';
 import { DETAILS, LIENS } from './details.js';
+import { PDF, DOSSIER_COURS } from './formation.js';
 
 const $ = (id) => document.getElementById(id);
 const echapper = (t) => String(t ?? '').replace(/[&<>"']/g, (c) =>
@@ -220,7 +221,8 @@ function rendreTableau() {
   $('resume-tableau').textContent = `${on} circuit${on > 1 ? 's' : ''} enclenché${on > 1 ? 's' : ''} sur ${THEMES.length}. Touche un circuit pour t'entraîner dessus.`;
   $('coffret').innerHTML = `
     <div class="rangee">${module(null, tot, true)}${stats.slice(0, 3).map(({ t, s }) => module(t, s)).join('')}</div>
-    <div class="rangee">${stats.slice(3).map(({ t, s }) => module(t, s)).join('')}</div>`;
+    <div class="rangee">${stats.slice(3, 7).map(({ t, s }) => module(t, s)).join('')}</div>
+    <div class="rangee">${stats.slice(7).map(({ t, s }) => module(t, s)).join('')}</div>`;
   $('detail-circuits').innerHTML = stats.map(({ t, s }) => `
     <li><button type="button" data-theme-quiz="${t.id}">
       <span class="nom">${echapper(t.nom)}</span>
@@ -288,13 +290,17 @@ $('quiz-corps').addEventListener('click', (e) => {
   if (e.target.closest('#btn-signaler')) ouvrirSignalement();
 });
 
-// Explication détaillée et lien éventuel vers un article.
-function blocDetail(id) {
-  const [texte, cle] = DETAILS[id] || [];
-  if (!texte) return '';
+// Explication détaillée, lien éventuel vers un article, et page du cours (PDF) à relire.
+function blocDetail(q) {
+  const [texte, cle] = DETAILS[q.id] || [q.detail];
   const lien = cle && LIENS[cle];
-  return `<p>${echapper(texte)}</p>` + (lien
-    ? `<p class="lien-article"><a href="${echapper(lien[1])}" target="_blank" rel="noopener">${echapper(lien[0])}</a></p>` : '');
+  const refs = (q.sources || []).filter(([n]) => PDF[n]);
+  if (!texte && !refs.length) return '';
+  return (texte ? `<p>${echapper(texte)}</p>` : '') + (lien
+    ? `<p class="lien-article"><a href="${echapper(lien[1])}" target="_blank" rel="noopener">${echapper(lien[0])}</a></p>` : '')
+    + (refs.length ? `<div class="source-cours"><p>Pour aller plus loin, dans tes cours :</p><ul>${refs.map(([n, page]) =>
+      `<li><b>PDF n° ${n}</b>, page ${page} <span>(${echapper(PDF[n])})</span></li>`).join('')}</ul>
+      <p><a href="${DOSSIER_COURS}" target="_blank" rel="noopener">Ouvrir le dossier des cours</a></p></div>` : '');
 }
 
 function repondre(k) {
@@ -324,11 +330,11 @@ function repondre(k) {
   const suite = juste
     ? (b >= MAITRISE ? 'Question maîtrisée.' : `Elle reviendra dans ${INTERVALLES[b - 1]} jour${INTERVALLES[b - 1] > 1 ? 's' : ''}.`)
     : 'Elle reviendra demain.';
-  const plus = blocDetail(q.id);
+  const plus = blocDetail(q);
   c.innerHTML = `
     <p class="verdict">${juste ? 'Bonne réponse' : k === -1 ? 'À apprendre' : 'Pas tout à fait'}</p>
     ${juste ? '' : `<p class="bonne-rep">La bonne réponse : <b>${echapper(q.reponses[0])}</b></p>`}
-    ${juste || !plus ? `<p>${echapper(q.explication)}</p>` : ''}
+    ${juste || !plus || q.detail ? `<p>${echapper(q.explication)}</p>` : ''}
     ${!plus ? '' : juste ? `<details class="pourquoi"><summary>Pourquoi ?</summary>${plus}</details>` : `<div class="detail">${plus}</div>`}
     <p class="discret">${suite}</p>
     <button id="btn-signaler" class="btn-texte btn-petit" type="button">Signaler une erreur dans cette question</button>`;
